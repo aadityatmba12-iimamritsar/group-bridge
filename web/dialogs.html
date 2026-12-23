@@ -1,0 +1,27 @@
+<dialog id="hand" aria-labelledby="handhead">
+  <h2 id="handhead">Ask Claude</h2>
+  <p>This uses your own Claude account. The request holds the messages to read, so only Claude gets them.</p>
+  <form id="handform">
+    <ol class="steps">
+      <li><button id="handcopy" class="main" type="button">Copy the request</button></li>
+      <li><a class="btn" href="https://claude.ai/new" target="_blank" rel="noopener noreferrer">Open Claude</a> <span>Paste it there and send it.</span></li>
+      <li><label for="handback">Paste Claude's reply here<textarea id="handback" rows="4" autocomplete="off"></textarea></label></li>
+    </ol>
+    <textarea id="handtext" rows="5" readonly hidden aria-label="The request to copy"></textarea>
+    <p id="handsays" role="status"></p>
+    <div class="row"><button class="main">Show the answer</button><button id="handno" type="button">Cancel</button></div>
+  </form>
+</dialog>
+<dialog id="keys" aria-labelledby="keyhead">
+  <h2 id="keyhead">Add a Claude API key</h2>
+  <p>You don't need one: without a key, you copy each request into your own Claude chat. With a key, answers appear here by themselves and Anthropic bills them to you.</p>
+  <form id="keyform">
+    <label for="key">API key<input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+    <p class="small">Make one in the <a href="https://platform.claude.com/settings/keys" target="_blank" rel="noopener noreferrer">Claude Console</a> and give it a low spending limit.</p>
+    <label for="model">Model<select id="model"><option value="claude-sonnet-5-6">Sonnet 5.6</option><option value="claude-haiku-5-5">Haiku 5.5, cheapest</option><option value="claude-opus-5-6">Opus 5.6, most capable</option></select></label>
+    <label for="stay" class="row" style="flex-wrap:nowrap"><input id="stay" type="checkbox">Keep the key after I close this tab</label>
+    <p class="small">The key stays in this browser and is sent only to Anthropic. Don't keep it on a shared computer.</p>
+    <p id="keysays" role="status"></p>
+    <div class="row"><button class="main">Save</button><button id="keyoff" type="button">Remove key</button><button id="keyno" type="button">Cancel</button></div>
+  </form>
+</dialog>
